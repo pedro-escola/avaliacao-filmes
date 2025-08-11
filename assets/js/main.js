@@ -1,5 +1,5 @@
 
-searchParams = new URLSearchParams(window.location.href)
+searchParams = new URLSearchParams(window.location.search)
 
 function pesquisarFilmes() {
     let nomeFilme = document.getElementById("filmeNome");
@@ -7,15 +7,11 @@ function pesquisarFilmes() {
     let duracaoMinFilme = document.getElementById("filmeDuracaoMin");
     let duracaoMaxFilme = document.getElementById("filmeDuracaoMax");
 
-    window.location.href = "pesquisaFilme.html?gte=2";
-    
-    searchParams.append("nome", nomeFilme.value)
+    window.location.href = "pesquisaFilme.html?nome="+nomeFilme.value+"&genero="+generoFilme.value;
 }
 
 function filmesPorSearchParams() {
-    searchParams.set("test", 2)
     for (const [key, value] of searchParams.entries()) {
-        alert(key)
+        alert(key + " = " + value)
     }
-    alert(searchParams.values())
 }
