@@ -1,5 +1,5 @@
 
-body {
+.filmeSection {
     text-align: center;
 }
 
@@ -9,4 +9,25 @@ body {
 
 .filmeSection input {
     margin-right: 1em;
+}
+
+.resultadosPesquisa {
+    width: max-content;
+    margin: auto;
+}
+
+.resultadoFilme {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.resultadoFilme a {
+    padding: .5em;
+}
+
+.sinopseFilme {
+    font-size: .8em;
+    width: 25%;
 }

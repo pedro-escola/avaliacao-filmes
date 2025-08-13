@@ -54,11 +54,13 @@ const data = {
         {
             "nome": "Five Nights at Freddy's",
             "poster": "assets/img/fnaf.jpg",
+            "sinopse": "No Freddy Fazbear's Pizza, robôs animados fazem a festa das crianças durante o dia. Quando chega a noite, eles se transformam em assassinos psicopatas.",
             "duracao": "01:50"
         },
         {
             "nome": "Five Nights at Freddy's 2!!!!",
             "poster": "assets/img/fnaf.jpg",
+            "sinopse": "2",
             "duracao": "01:50"
         }
     ],
@@ -76,20 +78,39 @@ const data = {
     ]
 }
 
+function stringContains(str, contains) { // nome não muito descritivo, nao sei oq colocar além disso
+    if (str == "") str = null;
+    if (contains == "") contains = null;
+
+    return (
+        (str != null && contains != null && str.toLowerCase().includes(contains.toLowerCase())) ||
+        (str == null || contains == null)
+    )
+}
+
 function filmesPorSearchParams() {
     let params = {}
     for (const [key, value] of searchParams.entries()) {
         params[key] = value
     }
 
-    let htmlSTR = "";
-    for (const filme of data.filmes.values()) {
-        if (params.nome == null || !(filme.nome.toLowerCase().includes(params.nome.toLowerCase()))) {
+    let htmlSTR = "<div class='resultadosPesquisa'>";
+    for (const [key, filme] of data.filmes.entries()) {
+        if (!stringContains(filme.nome, params.nome)) {
             continue
         }
         
-        htmlSTR += `<p>${filme.nome}</p>`
-    }
+        htmlSTR += `
+            <section class="resultadoFilme">
+                <img src="${filme.poster}" alt="Poster de ${filme.nome$}" height="256">
 
+                <a href="filme.html">${filme.nome}</a>
+                <p class="sinopseFilme">${filme.sinopse}</p> <p>teste</p>
+            </section>
+        `
+    }
+    htmlSTR += "</div>"
+
+    console.log(htmlSTR)
     document.body.innerHTML += htmlSTR
 }
