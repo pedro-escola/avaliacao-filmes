@@ -104,8 +104,10 @@ function filmesPorSearchParams() {
             <section class="resultadoFilme">
                 <img src="${filme.poster}" alt="Poster de ${filme.nome$}" height="256">
 
-                <a href="filme.html">${filme.nome}</a>
-                <p class="sinopseFilme">${filme.sinopse}</p> <p>teste</p>
+                <div>
+                    <p href="filme.html" onclick="paginaFilme(${key})">${filme.nome}</p>
+                    <p class="sinopseFilme">${filme.sinopse}</p>
+                </div>
             </section>
         `
     }
@@ -113,4 +115,32 @@ function filmesPorSearchParams() {
 
     console.log(htmlSTR)
     document.body.innerHTML += htmlSTR
+}
+
+function paginaFilme(filme) {
+    let obj = {
+        "filme": filme+1
+    }
+    window.location.href = "filme.html" + getParamsFromObject(obj);
+}
+
+function mostrarFilme() {
+    let params = {}
+    for (const [key, value] of searchParams.entries()) {
+        params[key] = value
+    }
+
+    if ((params.filme == undefined) || Number(params.filme) == undefined) {
+        window.location.href = "index.html"
+        return
+    }
+
+    let htmlSTR = ""
+    let filme = data.filmes[Number(params.filme) - 1]
+    
+    htmlSTR += `
+        <img src=${filme.poster} height="256" alt="Poster de${filme.nome}"> <p>${filme.nome}</p>
+    `
+
+    document.body.innerHTML += htmlSTR;
 }
